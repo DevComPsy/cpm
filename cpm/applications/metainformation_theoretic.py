@@ -5,9 +5,9 @@ import warnings
 from scipy.stats import norm
 from scipy.integrate import quad
 
-from cpm.utils.metai import h2, acc_counts, H2r, conf_binned, bin_counts, H2r_given_c, dprime
+from cpm.utils.metai import h2, acc_counts, H2r, bin_counts, H2r_given_c, dprime
 from cpm.core.parallel import detect_cores
-from joblib import Parallel, delayed
+from multiprocess import Pool
 
 def _is_column(data, col):
     return isinstance(col, str) and col in data.columns
@@ -324,7 +324,6 @@ class EstimatorMetaI:
         self.dprime_correction = dprime_correction
         self.fit = []
 
-        self.__pandas__ = True
         self.__parallel__ = parallel
 
         if cl is not None:
@@ -376,7 +375,7 @@ class EstimatorMetaI:
                 stacklevel = 2,
             )
 
-        def __task(ppt_group, **args):
+        def __task(ppt_group):
             ppt, subject = ppt_group
 
             if self.response is not None:
@@ -435,11 +434,8 @@ class EstimatorMetaI:
             return result
 
         if self.__parallel__:
-            self.fit = Parallel(n_jobs=self.cl)(
-            delayed(__task)(ppt_group)
-            for ppt_group in self.data.groupby(self.ppt_identifier)
-            )
-
+            with Pool(self.cl) as pool:
+                self.fit = pool.map(__task, self.data.groupby(self.ppt_identifier))
         else:
             self.fit = list(map(__task, self.data.groupby(self.ppt_identifier)))
 

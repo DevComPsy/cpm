@@ -41,4 +41,4 @@ Metacognition
    signal_detection.metad_nll
    metainformation_theoretic.EstimatorMetaI
    metainformation_theoretic.fit_metaI
-   meationformation_theoretic.metaI_d_prime
+   metaionformation_theoretic.metaI_d_prime

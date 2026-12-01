@@ -54,6 +54,18 @@ Estimate how well confidence ratings track the accuracy of perceptual decisions.
 +++
 {bdg-warning}`Intermediate` {bdg-light}`20 min`
 :::
+
+:::{grid-item-card} Information-theoretic metacognition with meta-I
+:link: meta-i
+:link-type: doc
+:img-top: ../_static/thumbnails/meta-i.png
+
+{bdg-primary-line}`Metacognition`
+^^^
+Measure how much information confidence ratings carry about decision accuracy, using meta-I (Dayan, 2023).
++++
+{bdg-warning}`Intermediate` {bdg-light}`25 min`
+:::
 ::::
 
 ```{toctree}
@@ -76,4 +88,5 @@ two-step-task
 :caption: Metacognition
 
 meta-d
+meta-i
 ```

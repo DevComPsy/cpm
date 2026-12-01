@@ -22,7 +22,7 @@ def h2(p
     Example
     -------
     >>> h2([0, 0.5, 1])   
-    returns array ([0., 1., 0.])
+    array ([0., 1., 0.])
 
     """
     p = np.asarray(p, dtype=float)
@@ -52,8 +52,8 @@ def acc_counts(
     return int((accuracy == 1).sum()), int((accuracy == 0).sum())
 
 def H2r(
-    n_correct: np.asarray, 
-    n_incorrect: np.asarray
+    n_correct: np.ndarray, 
+    n_incorrect: np.ndarray
 ):
     """
     Calculates the entropy of accuracy.
@@ -61,11 +61,12 @@ def H2r(
     Parameters
     ----------
     n_correct, n_incorrect : int
-    number of correct and incorrect trials from the acc_counts function.
+        Number of correct and incorrect trials from the acc_counts function.
     
     Returns
     -------
-    H2r : the entropy of accuracy.
+    H2r : float
+        The entropy of accuracy in bits.
 
     """
     n_correct = np.asarray(n_correct, dtype=float)
@@ -90,9 +91,9 @@ def conf_binned(
         Number of discrete bins. Must be an integer >= 2.
     verbose : boolean
         If `True`, a message is printed when the ratings are resampled.
-    ignore_invalid : bool
-        If `False` (default), raises an error if the discretisation process is not possible.
-        Passed directly on to `bin_ratings`.
+    ignore_invalid : bool | False
+        Passed on to `cpm.utils.metad.bin_ratings`. If `False` (default), is raised
+        when confidence binning fails.
  
     Returns
     -------
@@ -100,11 +101,12 @@ def conf_binned(
         New rating array only containing integers between 1 and `nbins`.
     info : dict
         Dictionary containing logs of the binning process:
-        *`'n_levels'` : int - number of bins used.
-        *`'thresholds'` : list or None - cuttings points used to create the bins.
-        *`'rebin'` : int - 1 if `bin_ratings` had to be re-binned due to ties at either low/high values.
+
+        * `'n_levels'` : int - number of bins used.
+        * `'thresholds'` : list or None - cuttings points used to create the bins.
+        * `'rebin'` : int - 1 if `bin_ratings` had to be re-binned due to ties at either low/high values.
     
-    ..warning:: Automatically controls for bias in high or low confidence ratings, as inherited from `bin_ratings`.
+    .. warning:: Automatically controls for bias in high or low confidence ratings, as inherited from `bin_ratings`.
 
     Raises
     ------
@@ -151,15 +153,18 @@ def bin_counts(
     confidence : list | np.ndarray
         continous confidence rating per trial.
     bins : int
-        number of quantile bins, see `:func:`conf_binned.
+        number of quantile bins, see :func:`conf_binned`.
+    ignore_invalid : bool | False
+        Passed on to `conf_binnedi. f set to `False`, a `ValueError` is raised
+        when confidence binning fails.
         
     Returns
     -------
-    bin_count_correct: np.ndarray
+    bin_count_correct : np.ndarray
         array with the correct number of trials, number of entries for n number of confidence bins.
-    bin_count_incorrect: np.ndarray
+    bin_count_incorrect : np.ndarray
         array with the incorrect number of trials, number of entries for n number of confidence bins.
-    info: dict
+    info : dict
         Dictionary containing logs of the binning process:
         
     """
@@ -178,15 +183,15 @@ def H2r_given_c (
 ):
     """
     Parameters
-    ---------
+    ----------
     bin_count_correct : np.ndarray
         number of correct trials in each confidence bin.
     bin_count_incorrect : np.ndarray
         number of incorrect trials in each confidence bin.
 
     Returns
-    ------
-    H2r_given_c : np.ndarray
+    -------
+    H2r_given_c : float
         Entropy of the accuracy after seeing confidence H2(r|c).
         
     """
@@ -211,11 +216,12 @@ def dprime(
     response : list | np.ndarray
         participant choose S1 response = 0, participant choose S2 response = 1.
     correction : float
-                *correction of `0.5` (loglinear) 
+
+                * correction of `0.5` (loglinear) 
                 eqivalent of metad.py count_trials default padding padAmount= 1/(2*nRatings), 
                 which adds +0.5 to hit/FA counts and +1 to the total trial counts.
 
-                *correction of `1` (same as in meta-d)
+                * correction of `1` (same as in meta-d)
                 equivalent to EstimatorMetaD correction padAmount = 1/nRatings, 
                 which adds +1 to hit/FA counts and +2 to the total trial counts.
 

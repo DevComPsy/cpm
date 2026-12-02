@@ -106,17 +106,18 @@ def conf_binned(
         * `'thresholds'` : list or None - cuttings points used to create the bins.
         * `'rebin'` : int - 1 if `bin_ratings` had to be re-binned due to ties at either low/high values.
     
-    .. warning:: Automatically controls for bias in high or low confidence ratings, as inherited from `bin_ratings`.
-
     Raises
     ------
     ValueError
         If `bins` is not an int >= 2, or if confidence contains too many identical values,
         such that both the lowest and highest quantiles are equal and `ignore_invalid` is `False`.
-
+    
     Notes
     -----
     Quantile bins used from `cpm.utils.metad.bin_ratings` from meta-d' estimator.
+
+    .. warning:: 
+        Automatically controls for bias in high or low confidence ratings, as inherited from `bin_ratings`.
     
     """
     if isinstance(bins, bool) or not isinstance (bins, (int, np.integer)) or bins < 2:
@@ -155,7 +156,7 @@ def bin_counts(
     bins : int
         number of quantile bins, see :func:`conf_binned`.
     ignore_invalid : bool | False
-        Passed on to `conf_binnedi. f set to `False`, a `ValueError` is raised
+        Passed on to :func:`conf_binned`. If set to `False`, a `ValueError` is raised
         when confidence binning fails.
         
     Returns
@@ -182,6 +183,8 @@ def H2r_given_c (
         bin_count_incorrect: np.ndarray
 ):
     """
+    Calculates the entropy of accuracy after seeing confidence.
+    
     Parameters
     ----------
     bin_count_correct : np.ndarray
@@ -218,14 +221,14 @@ def dprime(
     correction : float
 
                 * correction of `0.5` (loglinear) 
-                eqivalent of metad.py count_trials default padding padAmount= 1/(2*nRatings), 
-                which adds +0.5 to hit/FA counts and +1 to the total trial counts.
+                  eqivalent of metad.py count_trials default padding padAmount= 1/(2*nRatings), 
+                  which adds +0.5 to hit/FA counts and +1 to the total trial counts.
 
                 * correction of `1` (same as in meta-d)
-                equivalent to EstimatorMetaD correction padAmount = 1/nRatings, 
-                which adds +1 to hit/FA counts and +2 to the total trial counts.
+                  equivalent to EstimatorMetaD correction padAmount = 1/nRatings, 
+                  which adds +1 to hit/FA counts and +2 to the total trial counts.
 
-                Default is set to `0.5`.
+                  Default is set to `0.5`.
 
     Returns
     -------

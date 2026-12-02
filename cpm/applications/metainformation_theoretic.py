@@ -27,22 +27,21 @@ def metaI_d_prime(
     d_prime :
         Type 1 perceptual sensitivity, output of d_prime().
     bins :
-        * None: computes metaI(d') for a naive Bayesian observer with continous (infinite) confidence
-        through exact numerical integration.
+
+        * None: computes metaI(d') for a naive Bayesian observer with continuous (infinite) confidence
+          through exact numerical integration.
         * int: confidence is quantile binned and Monte Carlo simulation is run for parameter estimation.
-    
-    n_trials:
+    n_trials :
         the number of trials of the Monte Carlo simulation ran if bins=int
         to approximate/generate the ideal confidence for a given d'. 
-        Default is set to `1_000_000 `.
-
-    seed: int
+        Default is set to `1_000_000`.
+    seed : int
         default = 0
 
     Returns
     -------
     metaI_d_prime : float
-    Theoretical meta-I(d') of an ideal naive Bayesian observer.
+        Theoretical meta-I(d') of an ideal naive Bayesian observer.
 
     Raises
     ------
@@ -99,35 +98,43 @@ def fit_metaI (
     Estimates metacognitive parameters using meta-I as proposed by Dayan (2023).
 
     Parameters
-    ---------
-    accuracy : list | np.ndarray
-        0 for incorrect, 1 for correct.
+    ----------
+    signal : list | np.ndarray
+        Stimulus presented per trial, for example, 0 for S1 and 1 for S2
     confidence : list | np.ndarray
-        continous confidence rating per trial.
+        continuous confidence rating per trial.
     bins : int
         number of bins used to bin the confidence ratings.
+    response : list | np.ndarray
+        response per trial, 0 for S1 and 1 for S2. Optional, either `response` or `accuracy` must be provided.
+    accuracy : list | np.ndarray
+        0 for incorrect, 1 for correct. Optional, either `response` or `accuracy` must be provided.
     d_prime : float
         type 1 perceptual sensitivity, output of function dprime(). Default is `None`
-    matched_bins : bool
-        *True: the same amount of bins as used in meta_I are applied, 
-        advised if meta-I(d') shoulde be compared to meta_I (as in meta_Ir1).
+    matched_bins : bool | False
+        If True: the same amount of bins as for meta_I are used.
+        Advised if meta-I(d') should be compared to meta_I (as in meta_Ir1).
+    ignore_invalid : bool | False
+        passed on to :func:`cpm.utils.metai.bin_counts`. If `False`, a
+        `ValueError` is raised when the confidence ratings cannot be discretised.
 
     Returns
-    ------
-    results :
-        *`'d_prime`: d'
-        *`'H2r'`: entropy of the accuracy,
-        *`'H2r_given_c'`: entropy of the accuracy after seeing confidence,
-        *`'meta_I'`: mutual information between accuracy and confidence in bits.
-        *`'metaI_d_prime'`: meta-I(d') of an ideal naive Bayesian observer for a given d',
-        *`'meta_Ir1'`: 1st measure of metacognitive efficiency (meta_I/metaI_dp),
-        *`'meta_Ir2'`: 2nd measure of metacognitive efficiency (meta_I/h2_r),
-        *`'n_correct'` : total number of correct trials,
-        *`'n_incorrect'`: total number of incorrect trials,
-        *`'n_correct_bin'`: number of correct trials per confidence bin
-        *`'n_incorrect_bin'`: number of incorrect trials per confidence bin
-        *`'thresholds'`: cuttings points used to create the bins,
-        *`'rebin'`: 1 if `bin_ratings` had to be re-binned,
+    -------
+    results : dict
+
+        * `'d_prime'`: d'
+        * `'H2r'`: entropy of the accuracy,
+        * `'H2r_given_c'`: entropy of the accuracy after seeing confidence,
+        * `'meta_I'`: mutual information between accuracy and confidence in bits.
+        * `'metaI_d_prime'`: meta-I(d') of an ideal naive Bayesian observer for a given d',
+        * `'meta_Ir1'`: 1st measure of metacognitive efficiency (meta_I/metaI_dp),
+        * `'meta_Ir2'`: 2nd measure of metacognitive efficiency (meta_I/h2_r),
+        * `'n_correct'` : total number of correct trials,
+        * `'n_incorrect'`: total number of incorrect trials,
+        * `'n_correct_bin'`: number of correct trials per confidence bin
+        * `'n_incorrect_bin'`: number of incorrect trials per confidence bin
+        * `'thresholds'`: cuttings points used to create the bins,
+        * `'rebin'`: 1 if `bin_ratings` had to be re-binned,
     
     Raises
     ------
@@ -260,32 +267,33 @@ class EstimatorMetaI:
 
     Parameters
     ----------
-    data: pd.DataFrame
+    data : pd.DataFrame
         DataFrame containing the data to be analyzed. See Note below.
-    bins: int
-        Number of bins to turn continous confidence rating into discrete bins.
+    bins : int
+        Number of bins to turn continuous confidence rating into discrete bins.
     matched_bins : bool
-        *True: the same amount of bins as used in meta_I are applied, 
-        advised if meta-I(d') shoulde be compared to meta_I (as in meta_Ir1). 
-    ppt_identifier: str
+        If True: the same amount of bins as for meta_I are used.
+        Advised if meta-I(d') should be compared to meta_I (as in meta_Ir1). 
+    ppt_identifier : str
         column which denotes participants in the data
-    dprime_correction: float
-            *correction of `0.5` (loglinear) 
-            eqivalent of metad.py count_trials default padding padAmount= 1/(2*nRatings), 
-            which adds +0.5 to hit/FA counts and +1 to the total trial counts.
+    dprime_correction : float
 
-            *correction of `1` (same as in meta-d)
-            equivalent to EstimatorMetaD correction padAmount = 1/nRatings, 
-            which adds +1 to hit/FA counts and +2 to the total trial counts.
+            * correction of `0.5` (loglinear) 
+              eqivalent of metad.py count_trials default padding padAmount= 1/(2*nRatings), 
+              which adds +0.5 to hit/FA counts and +1 to the total trial counts.
 
-            Default is set to `0.5`.
+            * correction of `1` (same as in meta-d)
+              equivalent to EstimatorMetaD correction padAmount = 1/nRatings, 
+              which adds +1 to hit/FA counts and +2 to the total trial counts.
+
+              Default is set to `0.5`.
     cl : int, optional
             Number of cores to use for parallel processing. If None, all available cores will be used.
     parallel : bool, default False
             If True, parallel processing will be used.
     
     Returns
-    ------
+    -------
     An EstimatorMetaI object.
 
     Raises
@@ -300,6 +308,7 @@ class EstimatorMetaI:
     Notes
     -----
     The data DataFrame should contain following columns:
+
         - 'participant': Identifier for each participant.
         - 'signal' (integer): Stimulus that was presented to the participant, for example, 0 for S1 and 1 for S2.
         - 'response' (integer): Participant's response to the stimulus.
@@ -351,19 +360,19 @@ class EstimatorMetaI:
             
     def estimate(self):
         """
-        Estimates metacognitive parameters for each particiupants using the meta-I model.
+        Estimates metacognitive parameters for each participants using the meta-I model.
 
         Warns
         -----
         RuntimeWarning
-            If a participant's d' <= 0, metaI_d_prime and meta_Ir1 will be Nan.
+            If a participant's d' <= 0, metaI_d_prime and meta_Ir1 will be NaN.
             The remaining measures for this participant (meta_I, meta_Ir2) are still computed.
         
         UserWarning
             If `response` was not provided, d' computed from responses inferred from `accuracy`.
 
         RuntimeWarning
-            If an unexpected error occurs during fitting, all metrics will be set to Nan for that participant.
+            If an unexpected error occurs during fitting, all metrics will be set to NaN for that participant.
 
         """
         self.fit = []
@@ -441,9 +450,12 @@ class EstimatorMetaI:
 
     def export(self):
         """
+        Return the fitted parameters as a DataFrame.
+
         Returns
         -------
         pandas.DataFrame
             A pandas DataFrame containing the metacognitive parameters.
+
         """
         return pd.DataFrame(self.fit)

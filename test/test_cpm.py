@@ -3,6 +3,9 @@ Tests for `cpm` module.
 """
 
 import re
+import subprocess
+import sys
+
 import pytest
 import cpm
 
@@ -42,6 +45,26 @@ class TestCompact(object):
     @classmethod
     def teardown_class(cls):
         pass
+
+
+@pytest.mark.parametrize(
+    "submodule",
+    [
+        "cpm.utils.metad",
+        "cpm.utils.metai",
+        "cpm.applications.signal_detection",
+        "cpm.applications.metainformation_theoretic",
+    ],
+)
+def test_submodule_reachable_after_import_cpm(submodule):
+    # A fresh interpreter: in this one, any test that imported the submodule
+    # directly has already attached it to its package.
+    result = subprocess.run(
+        [sys.executable, "-c", f"import cpm; {submodule}"],
+        capture_output=True,
+        text=True,
+    )
+    assert result.returncode == 0, result.stderr
 
 
 if __name__ == "__main__":

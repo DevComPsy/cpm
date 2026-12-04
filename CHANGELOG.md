@@ -5,7 +5,14 @@ All notable changes to this project will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
-## [Unreleased]
+## [0.27.0] - 2026-12-04
+
+### Added
+
+- Added `cpm.applications.metainformation_theoretic`, which measures how much information confidence ratings carry about decision accuracy with meta-I (Dayan, 2023): `fit_metaI` estimates meta-I, meta-Ir1 and meta-Ir2 for one participant, `metaI_d_prime` gives the meta-I expected from d' alone (the normaliser of meta-Ir1), and `EstimatorMetaI` fits every participant in a dataset, in parallel if requested; contributed by @Ver0Ha
+- Added `cpm.utils.metai`, the helpers behind meta-I: `conf_binned` and `bin_counts` bin confidence ratings and count correct and incorrect trials per bin, alongside the entropy and d' calculations
+- Added a meta-I example to the example gallery, and the new functions to the API reference
+- Added test units for `cpm.utils.metai` and `cpm.applications.metainformation_theoretic`
 
 ### Fixed
 

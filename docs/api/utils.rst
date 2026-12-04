@@ -25,3 +25,5 @@ Metacognition
 
    metad.count_trials
    metad.bin_ratings
+   metai.bin_counts
+   metai.conf_binned

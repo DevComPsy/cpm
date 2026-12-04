@@ -2,9 +2,13 @@
 
 ![the toolbox logo](https://raw.githubusercontent.com/DevComPsy/cpm/main/docs/_static/logo/cpm-logo-light.png)
 
-![PyPI - Version](https://img.shields.io/pypi/v/cpm-toolbox)
+[![PyPI - Version](https://img.shields.io/pypi/v/cpm-toolbox)](https://pypi.org/project/cpm-toolbox/)
+[![Python versions](https://img.shields.io/pypi/pyversions/cpm-toolbox)](https://pypi.org/project/cpm-toolbox/)
 [![PyPI Downloads](https://static.pepy.tech/personalized-badge/cpm-toolbox?period=total&units=INTERNATIONAL_SYSTEM&left_color=BLACK&right_color=GREEN&left_text=downloads)](https://pepy.tech/projects/cpm-toolbox)
-
+[![Tests](https://github.com/DevComPsy/cpm/actions/workflows/tests.yml/badge.svg?branch=main)](https://github.com/DevComPsy/cpm/actions/workflows/tests.yml)
+[![Documentation](https://github.com/DevComPsy/cpm/actions/workflows/docs.yml/badge.svg?branch=main)](https://devcompsy.github.io/cpm/)
+[![License](https://img.shields.io/pypi/l/cpm-toolbox)](https://github.com/DevComPsy/cpm/blob/main/LICENSE)
+[![Paper DOI](https://img.shields.io/badge/DOI-10.1371%2Fjournal.pcbi.1014481-blue)](https://doi.org/10.1371/journal.pcbi.1014481)
 
 cpm is a fundamental package for Computational Psychiatry. It is designed to provide a set of tools for researchers and clinicians to analyze and model data in the field of Computational Psychiatry.
 

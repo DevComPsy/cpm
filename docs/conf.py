@@ -90,11 +90,15 @@ API_TUTORIAL_LINKS = {
         "examples/blocking-ratings",
     ],
     "cpm.models.learning.DeltaRule": ["examples/blocking", "examples/blocking-ratings"],
+    "cpm.applications.information_gathering.BayesianInformationGathering": [
+        "examples/information-gathering"
+    ],
     "cpm.applications.signal_detection.EstimatorMetaD": ["examples/meta-d"],
     "cpm.datasets.load_bandit_data": ["tutorials/first-model"],
     "cpm.datasets.load_metacognition_data": ["examples/meta-d"],
     "cpm.datasets.load_two_step_data": ["examples/two-step-task"],
     "cpm.datasets.load_blocking_data": ["examples/blocking-ratings"],
+    "cpm.datasets.load_information_sampling_data": ["examples/information-gathering"],
 }
 autosummary_context = {"tutorial_links": API_TUTORIAL_LINKS}
 

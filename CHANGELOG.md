@@ -5,6 +5,21 @@ All notable changes to this project will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [0.28.0] - 2026-12-07
+
+### Added
+
+- Added `cpm.applications.information_gathering.BayesianInformationGathering`, the Bayesian model of information gathering in the information sampling task of Hauser et al. (2017), with a sigmoid urgency cost, computed by backward induction and compiled with numba; with the generative belief, it reproduces the log likelihood of the authors' MATLAB toolbox
+- Added `cpm.datasets.load_information_sampling_data`, the example participants of the authors' Bayesian Information Gathering toolbox
+- Added test units for `BayesianInformationGathering`, and a benchmark case
+- Added an information gathering example that replicates the model figures of Hauser et al. (2017) (Figures 4, S3 and S4) by simulation, checks parameter recovery, and fits the example participants
+- Added `BayesianInformationGathering` and `load_information_sampling_data` to the API reference, and its timings to the how-to guide on fast session models
+- Added badges to the README for the supported Python versions, the tests and documentation workflows, the license and the paper
+
+### Changed
+
+- Added Tobias U. Hauser as a maintainer in the package metadata
+
 ## [0.27.0] - 2026-12-04
 
 ### Added

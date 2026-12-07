@@ -43,6 +43,18 @@ Simulate model-based and model-free agents, recover their parameters, and replic
 {bdg-danger}`Advanced` {bdg-light}`45 min`
 :::
 
+:::{grid-item-card} Information gathering and impatience
+:link: information-gathering
+:link-type: doc
+:img-top: ../_static/thumbnails/information-gathering.png
+
+{bdg-primary-line}`Decision making`
+^^^
+How much evidence do people gather before deciding? Simulate agents that become impatient early or late, recover their parameters, and fit the example participants of the authors' toolbox.
++++
+{bdg-warning}`Intermediate` {bdg-light}`25 min`
+:::
+
 :::{grid-item-card} Metacognitive efficiency with meta-d′
 :link: meta-d
 :link-type: doc
@@ -81,6 +93,13 @@ blocking-ratings
 :caption: Reinforcement learning
 
 two-step-task
+```
+
+```{toctree}
+:hidden:
+:caption: Decision making
+
+information-gathering
 ```
 
 ```{toctree}

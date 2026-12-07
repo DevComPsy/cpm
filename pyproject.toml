@@ -18,7 +18,8 @@ authors = [
     { name = "Tobias Hauser" }
 ]
 maintainers = [
-    { name = "Lenard Dome", email = "lenarddome@gmail.com" }
+    { name = "Lenard Dome", email = "lenarddome@gmail.com" },
+    { name = "Tobias U. Hauser", email = "tobias.hauser@uni-tuebingen.de"}
 ]
 license = "AGPL-3.0-only"
 license-files = ["LICENSE", "LICENSES-BUNDLE"]
